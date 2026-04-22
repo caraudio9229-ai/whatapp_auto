@@ -1,0 +1,21 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: wabizai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: wabizai
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - wabizai_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d wabizai"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  wabizai_pgdata:
